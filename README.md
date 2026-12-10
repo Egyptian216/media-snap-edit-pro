@@ -2,6 +2,16 @@
 
 A lightweight, high-precision browser extension for Chrome and Opera that captures native-resolution frames from HTML5 videos, video posters, and web images, paired with a built-in lossless image editor.
 
+### 1. Instant Frame Capture on Any Video
+Hover over the top-right corner of any HTML5 video (such as YouTube) to reveal the floating capture button (`VID`) and grab the exact frame cleanly without player controls.
+
+<img width="1920" height="1040" alt="Screenshot 2026-12-11 000127" src="https://github.com/user-attachments/assets/87e67e6b-12d0-4c0b-b24d-d1a91c7987ac" />
+
+### 2. Built-in Lossless Image Editor
+The captured frame opens immediately at its native resolution (`1280 × 720 px`) inside an isolated, distraction-free editor ready for annotations, blurring, cropping, or instant saving.
+
+<img width="1293" height="819" alt="Screenshot 2026-12-11 000218" src="https://github.com/user-attachments/assets/166bbdf5-f6eb-49f6-b6ca-d6f55e4e8e5d" />
+
 ## ✨ Key Features
 
 * **Instant Native Capture:** Grab exact frames from any playing HTML5 video (`VID`), idle video thumbnails (`POSTER`), or full-resolution images (`IMG`) with a single hover click or keyboard shortcut (`Alt + X`).
