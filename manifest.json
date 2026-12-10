@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Media Snap & Edit Pro",
+  "version": "6.0.1",
+  "description": "Capture instant native-resolution frames from any HTML5 video, video poster, or max-resolution web images with a built-in lossless editor.",
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_icon": "icon.png",
+    "default_title": "Media Snap & Edit Pro"
+  },
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "offscreen",
+    "declarativeNetRequest",
+    "contextMenus",
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["editor-styles.css"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["editor.js", "content.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_start"
+    }
+  ]
+}
