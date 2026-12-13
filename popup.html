@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Media Snap & Edit Pro</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 280px;
+      background: #121216;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 14px;
+      user-select: none;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .header img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+    }
+    .header-info h1 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .header-info span {
+      font-size: 11px;
+      color: #a1a1aa;
+    }
+    .site-box {
+      margin-top: 12px;
+      background: #1a1a22;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .domain-label {
+      font-size: 11px;
+      color: #a1a1aa;
+      margin-bottom: 4px;
+    }
+    .domain-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #38bdf8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toggle-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e1e26;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+    }
+    .toggle-row span {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #3f3f46;
+      transition: 0.2s;
+      border-radius: 22px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #e11d48;
+    }
+    input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+    .reload-btn {
+      display: none;
+      width: 100%;
+      margin-top: 12px;
+      padding: 9px 12px;
+      background: #2563eb;
+      color: #ffffff;
+      border: 1px solid #60a5fa;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .reload-btn:hover {
+      background: #1d4ed8;
+    }
+    .reload-btn.visible {
+      display: flex;
+    }
+    .unsupported {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #a1a1aa;
+      text-align: center;
+      padding: 10px;
+      background: #1a1a22;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="icon.png" alt="Icon">
+    <div class="header-info">
+      <h1>Media Snap & Edit Pro</h1>
+      <span>v6.2.0 • Native Resolution</span>
+    </div>
+  </div>
+
+  <div id="main-controls">
+    <div class="site-box">
+      <div class="domain-label">Current Website</div>
+      <div class="domain-name" id="domain-display">Loading...</div>
+    </div>
+
+    <label class="toggle-row" for="disable-toggle">
+      <span>Disable for this site</span>
+      <div class="switch">
+        <input type="checkbox" id="disable-toggle">
+        <span class="slider"></span>
+      </div>
+    </label>
+
+    <button type="button" class="reload-btn" id="reload-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+      </svg>
+      <span>Reload Page</span>
+    </button>
+  </div>
+
+  <div id="unsupported-msg" class="unsupported" style="display: none;">
+    Extension settings are unavailable on internal browser pages.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -101,6 +101,24 @@ async function fetchImageAsDataUrl(url) {
 }
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+  if (request.action === 'CHECK_SITE_DISABLED') {
+    const tabUrl = sender.tab?.url || request.fallbackUrl || '';
+    if (!tabUrl || !/^https?:\/\//i.test(tabUrl)) {
+      sendResponse({ disabled: false });
+      return false;
+    }
+    try {
+      const hostname = new URL(tabUrl).hostname.replace(/^www\./i, '');
+      chrome.storage.local.get(['disabledSites'], (res) => {
+        const list = Array.isArray(res?.disabledSites) ? res.disabledSites : [];
+        sendResponse({ disabled: list.includes(hostname) });
+      });
+    } catch (e) {
+      sendResponse({ disabled: false });
+    }
+    return true;
+  }
+
   if (request.action === 'FETCH_IMAGE_BG') {
     fetchImageAsDataUrl(request.url)
       .then((dataUrl) => sendResponse({ success: true, dataUrl }))

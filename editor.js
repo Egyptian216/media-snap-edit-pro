@@ -30,6 +30,7 @@
     }
     ctx.putImageData(imgData, 0, 0);
   }
+
   function applyImageFilter(targetCtx, width, height, filterName) {
     if (filterName === 'none') return;
     if (filterName === 'thermal') { applyThermalEffect(targetCtx, width, height); return; }
@@ -81,7 +82,8 @@
     }
     return bestScore > 22 ? { x: bestX, y: bestY } : { x: rawX, y: rawY };
   }
-    async function openImageEditor(sourceCanvas) {
+
+  async function openImageEditor(sourceCanvas) {
     const existing = document.getElementById('msp-editor-host');
     if (existing) existing.remove();
 
@@ -151,7 +153,6 @@
             </select>
             <span class="msp-res-badge" style="color: #ffffff; background: #27273a; border: 1px solid rgba(255,255,255,0.28); font-size: 12.5px; font-weight: 700; padding: 4px 9px; letter-spacing: 0.4px;" title="Image Resolution">${sourceCanvas.width} × ${sourceCanvas.height} px</span>
           </div>
-
           <div class="msp-tool-group">
             <button type="button" class="msp-tool-btn" data-action="undo">Undo</button>
             <button type="button" class="msp-tool-btn" data-action="clear">Reset</button>
@@ -271,10 +272,11 @@
       dragStartY = e.clientY - rect.top;
     });
 
+    // ★ السحب بدون قيود — يمكن تحريك النافذة خارج حدود الشاشة
     const onModalDrag = (e) => {
       if (!isDraggingModal) return;
-      modal.style.left = `${Math.max(0, Math.min(window.innerWidth - modal.offsetWidth, e.clientX - dragStartX))}px`;
-      modal.style.top = `${Math.max(0, Math.min(window.innerHeight - modal.offsetHeight, e.clientY - dragStartY))}px`;
+      modal.style.left = `${e.clientX - dragStartX}px`;
+      modal.style.top = `${e.clientY - dragStartY}px`;
     };
     const onModalDragEnd = () => { isDraggingModal = false; };
     window.addEventListener('mousemove', onModalDrag);
@@ -466,7 +468,6 @@
       });
       input.addEventListener('blur', () => finishText(true));
     }
-
     function clearSelectionOverlay() {
       if (activeSelection && snapshotBeforeShape) ctx.putImageData(snapshotBeforeShape, 0, 0);
       activeSelection = null;
@@ -497,6 +498,7 @@
       ctx.ellipse((fromX + toX) / 2, (fromY + toY) / 2, Math.abs(toX - fromX) / 2, Math.abs(toY - fromY) / 2, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
+
     function applyRegionBlur(x1, y1, x2, y2, previewMode = false) {
       if (!snapshotBeforeShape) return;
       ctx.putImageData(snapshotBeforeShape, 0, 0);
@@ -555,7 +557,6 @@
         showToast(`Full image blur (${currentBlurAmount}px) applied!`);
       }
     }
-
     function buildSelectionPath(targetCtx, sel) {
       targetCtx.beginPath();
       if (sel.type === 'sel-rect') targetCtx.rect(sel.x1, sel.y1, sel.x2 - sel.x1, sel.y2 - sel.y1);
@@ -566,6 +567,7 @@
         targetCtx.closePath();
       }
     }
+
     function renderSelectionPreview(sel) {
       ctx.putImageData(snapshotBeforeShape, 0, 0);
       const dashScale = Math.max(4, Math.round(canvas.width / 180));
@@ -638,7 +640,6 @@
       currentFilter = selectedFilter; cachedEdgeMap = null;
       history.push({ imageData: ctx.getImageData(0, 0, canvas.width, canvas.height), filter: currentFilter, texts: [] });
     });
-
     shadow.querySelectorAll('[data-tool]').forEach((btn) => {
       btn.addEventListener('click', () => {
         clearSelectionOverlay();
@@ -797,7 +798,6 @@
       history.push({ imageData: ctx.getImageData(0, 0, canvas.width, canvas.height), filter: currentFilter, texts: cloneTexts(textObjects) });
     };
     window.addEventListener('mouseup', onDrawEnd);
-
     shadow.querySelector('[data-action="undo"]').addEventListener('click', () => {
       if (activeSelection) { clearSelectionOverlay(); return; }
       if (history.length > 1) {
@@ -880,7 +880,7 @@
       }
     });
 
-    shadow.querySelector('[data-action="close"]').addEventListener('click', () => {
+    const closeEditorModal = () => {
       const openInput = shadow.querySelector('.msp-text-input');
       if (openInput && openInput.parentNode) {
         try { openInput.parentNode.removeChild(openInput); } catch (err) {}
@@ -889,12 +889,28 @@
       window.removeEventListener('mousemove', onModalDrag);
       window.removeEventListener('mouseup', onModalDragEnd);
       window.removeEventListener('mouseup', onDrawEnd);
+      window.removeEventListener('keydown', onEditorKeyDown, true);
       host.remove();
-    });
+    };
+
+    const onEditorKeyDown = (ev) => {
+      if (ev.key === 'Escape') {
+        if (shadow.querySelector('.msp-text-input')) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (activeSelection) {
+          clearSelectionOverlay();
+        } else {
+          closeEditorModal();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onEditorKeyDown, true);
+    shadow.querySelector('[data-action="close"]').addEventListener('click', closeEditorModal);
   }
 
   window.MSPEditor = {
     openImageEditor
   };
 })();
-
